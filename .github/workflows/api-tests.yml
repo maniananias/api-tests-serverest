@@ -1,0 +1,49 @@
+name: API Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 12 * * 1'   # toda segunda às 09:00 (Brasília)
+
+jobs:
+  newman:
+    name: Postman + Newman
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar dependências
+        run: npm install
+
+      - name: Subir a API ServeRest localmente
+        run: |
+          npx serverest > serverest.log 2>&1 &
+          for i in $(seq 1 30); do
+            curl -sf http://localhost:3000/usuarios > /dev/null && echo "API no ar" && exit 0
+            sleep 2
+          done
+          echo "ServeRest não subiu"; cat serverest.log; exit 1
+
+      - name: Suíte de regressão
+        run: npm test
+
+      - name: Login orientado a dados
+        if: ${{ !cancelled() }}
+        run: npm run test:data
+
+      - name: Publicar relatórios
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: relatorios-newman
+          path: reports/
+          retention-days: 14

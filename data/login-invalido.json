@@ -1,0 +1,44 @@
+[
+  {
+    "cenario": "senha incorreta",
+    "email": "fulano@qa.com",
+    "password": "errada",
+    "statusEsperado": 401,
+    "campoNaResposta": "message"
+  },
+  {
+    "cenario": "e-mail inexistente",
+    "email": "nao.existe.123@qa.com",
+    "password": "teste",
+    "statusEsperado": 401,
+    "campoNaResposta": "message"
+  },
+  {
+    "cenario": "e-mail em branco",
+    "email": "",
+    "password": "teste",
+    "statusEsperado": 400,
+    "campoNaResposta": "email"
+  },
+  {
+    "cenario": "senha em branco",
+    "email": "fulano@qa.com",
+    "password": "",
+    "statusEsperado": 400,
+    "campoNaResposta": "password"
+  },
+  {
+    "cenario": "e-mail inválido",
+    "email": "fulano",
+    "password": "teste",
+    "statusEsperado": 400,
+    "campoNaResposta": "email"
+  },
+  {
+    "cenario": "SQL Injection no e-mail",
+    "email": "' OR 1=1--",
+    "password": "x",
+    "statusEsperado": 400,
+    "campoNaResposta": "email"
+  }
+]

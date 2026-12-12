@@ -1,0 +1,20 @@
+{
+  "name": "api-tests-serverest",
+  "version": "1.0.0",
+  "description": "Testes de API com Postman + Newman na API ServeRest: CRUD, autenticação, regras de negócio e contrato (JSON Schema)",
+  "private": true,
+  "scripts": {
+    "api": "serverest",
+    "test": "newman run collections/serverest.postman_collection.json -e environments/local.postman_environment.json -r cli,htmlextra,junit --reporter-htmlextra-export reports/serverest.html --reporter-htmlextra-title \"ServeRest - Testes de API\" --reporter-junit-export reports/serverest.xml",
+    "test:data": "newman run collections/login-data-driven.postman_collection.json -e environments/local.postman_environment.json -d data/login-invalido.json -r cli,htmlextra --reporter-htmlextra-export reports/login-data-driven.html",
+    "test:all": "npm test && npm run test:data"
+  },
+  "keywords": ["qa", "api-testing", "postman", "newman", "serverest", "contract-testing"],
+  "author": "Gabriel Mani Ananias",
+  "license": "MIT",
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "serverest": "^2.29.0"
+  }
+}
